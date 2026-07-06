@@ -1,0 +1,283 @@
+:root {
+  color-scheme: light;
+  --ink: #162033;
+  --muted: #5c667a;
+  --line: #d9dee8;
+  --panel: #ffffff;
+  --bg: #f4f7fb;
+  --accent: #1f5f8b;
+  --accent-2: #2f8f72;
+  --danger: #a13b3b;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+button {
+  border: 0;
+  border-radius: 6px;
+  background: var(--accent);
+  color: white;
+  padding: 10px 14px;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+input,
+select {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 10px 12px;
+  background: white;
+  color: var(--ink);
+}
+
+.shell {
+  width: min(1180px, calc(100% - 28px));
+  margin: 24px auto;
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 22px;
+}
+
+.login-panel {
+  min-height: calc(100vh - 48px);
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  align-items: center;
+  gap: 32px;
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+}
+
+h1 {
+  font-size: clamp(32px, 5vw, 56px);
+  line-height: 1.02;
+  max-width: 780px;
+}
+
+.lead {
+  max-width: 720px;
+  color: var(--muted);
+  font-size: 18px;
+  line-height: 1.55;
+}
+
+.login-actions,
+.app {
+  display: grid;
+  gap: 16px;
+}
+
+.divider {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.demo-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.topbar,
+.section-title {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: center;
+}
+
+.muted {
+  color: var(--muted);
+  margin: 6px 0 0;
+}
+
+.ghost {
+  background: #eef3f8;
+  color: var(--ink);
+}
+
+.tabs {
+  display: flex;
+  gap: 8px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 8px;
+}
+
+.tabs button {
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid transparent;
+}
+
+.tabs button.active {
+  color: var(--accent);
+  border-color: var(--line);
+  background: white;
+}
+
+.message {
+  border-left: 4px solid var(--accent);
+  background: #eef5fb;
+  padding: 12px;
+  border-radius: 6px;
+}
+
+.message.error {
+  border-color: var(--danger);
+  background: #fff0f0;
+}
+
+.search,
+.form-grid,
+.login-form,
+.recovery-form {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.login-form {
+  display: grid;
+  grid-template-columns: 1fr;
+}
+
+.login-form button {
+  width: 100%;
+}
+
+.recovery-form input {
+  flex: 1 1 190px;
+}
+
+.login-message {
+  margin: 0;
+  border-left: 4px solid var(--accent-2);
+  background: #edf8f3;
+  padding: 10px 12px;
+  border-radius: 6px;
+  color: var(--ink);
+}
+
+.login-message.error {
+  border-color: var(--danger);
+  background: #fff0f0;
+}
+
+.cards {
+  margin-top: 16px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 12px;
+}
+
+.card {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 14px;
+  display: grid;
+  gap: 10px;
+}
+
+.card strong {
+  font-size: 17px;
+}
+
+.status {
+  display: inline-block;
+  width: fit-content;
+  border-radius: 999px;
+  padding: 4px 8px;
+  background: #e9f8f1;
+  color: var(--accent-2);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.block-gap {
+  margin-top: 22px;
+}
+
+.table-list {
+  margin-top: 12px;
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+}
+
+th,
+td {
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  padding: 10px;
+  vertical-align: middle;
+}
+
+th {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.row-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+pre {
+  background: #152033;
+  color: #f4f7fb;
+  padding: 14px;
+  border-radius: 8px;
+  overflow: auto;
+  min-height: 120px;
+}
+
+@media (max-width: 780px) {
+  .login-panel,
+  .topbar,
+  .section-title {
+    grid-template-columns: 1fr;
+    display: grid;
+  }
+}
